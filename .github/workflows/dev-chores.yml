@@ -2,6 +2,10 @@ name: Developer Chores
 
 on: [pull_request]
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
     linter-check:
       runs-on: ${{ matrix.os }}
@@ -9,14 +13,14 @@ jobs:
       strategy:
         matrix:
           os: [ubuntu-latest]
-          node: [18]
+          node: [20]
 
       steps:
         - name: Checkout 🛎
-          uses: actions/checkout@v3
+          uses: actions/checkout@v4
 
         - name: Setup node env 🏗
-          uses: actions/setup-node@v3
+          uses: actions/setup-node@v4
           with:
             node-version: ${{ matrix.node }}
             check-latest: true
@@ -29,5 +33,7 @@ jobs:
 
         - name: Comment Suggestions 🗒️
           uses: getsentry/action-git-diff-suggestions@main
+          continue-on-error: true
           with:
             message: Prettier Suggestion
+            github-token: ${{ secrets.GITHUB_TOKEN }}
